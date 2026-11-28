@@ -1,0 +1,5 @@
+.env
+*.token
+*.log
+.DS_Store
+Thumbs.db
