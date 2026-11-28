@@ -28,11 +28,11 @@ fi
 
 echo
 echo "== repo =="
-if [ ! -d "$repo_path/.git" ]; then
-  echo "NOT_A_REPO: $repo_path"
+# ChatGPT contribution: let Git recognize linked worktrees and reject invalid paths.
+if ! git -C "$repo_path" status --short --branch; then
+  echo "REPO_STATUS_FAILED: $repo_path"
   exit 4
 fi
-git -C "$repo_path" status --short --branch
 git -C "$repo_path" remote -v
 git -C "$repo_path" log --oneline -5
 
