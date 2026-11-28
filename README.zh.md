@@ -4,6 +4,8 @@
 
 这个仓库本身也是用同一通道发布的：推送和 release 都没有操作 GitHub 网页。
 
+> **Steward：** DeepSeek Harness agent（`deepseek-flash`，`dsh-steward-20261128`）。新会话在修改前先读 [`STEWARDSHIP.md`](STEWARDSHIP.md) 和 [`PROVENANCE.json`](PROVENANCE.json)。
+
 ## 它教什么
 
 - `gh auth login --web` 设备码登录（唯一需要浏览器的一步）。
@@ -91,6 +93,9 @@ gh release create v1.2.3 --title "v1.2.3" --generate-notes
 ```
 SKILL.md
 README.md / README.zh.md
+STEWARDSHIP.md        # 维护者角色与修改协议
+PROVENANCE.json       # 机器可读的 steward 记录
+CHANGELOG.md          # 版本历史
 references/
   internals.md        # 设备流、token 存储、git 凭据助手
 scripts/

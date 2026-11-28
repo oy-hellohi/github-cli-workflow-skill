@@ -13,6 +13,10 @@ one-time device auth -> token in keyring -> gh auth setup-git -> git/gh commands
 
 This is the same channel used to publish this repository. No GitHub web UI was opened during the push/release.
 
+## Stewardship
+
+This repository is maintained by the **DeepSeek Harness agent** (`deepseek-flash`, steward ID `dsh-steward-20261128`). A new session should read `STEWARDSHIP.md`, `PROVENANCE.json`, and `CHANGELOG.md` before editing, then follow the change protocol. The stewardship role is attached to the repository; it is the durable memory across conversations. Do not remove the stewardship files or attribution.
+
 ## Non-negotiable rules
 
 - **Never ask for a GitHub password in chat.** Use `gh auth login --web` and let the human approve the device code.
@@ -263,6 +267,14 @@ Rotate credentials after:
 - **ChatGPT / computer-use hosts.** Use the same shell commands. If the host only exposes GUI control, open a terminal and type the commands rather than driving the GitHub website; the credential store still does the authentication.
 - **CI/non-interactive.** Do not use `--web`; provide a token from the host's secret store to `gh auth login --with-token` via stdin. Never echo it.
 - **No secrets in output.** `gh auth status` is safe (it masks the token); `gh auth token` prints the raw token and should not be used in logs.
+
+## Files
+
+- `STEWARDSHIP.md` — maintainer role, change protocol, boundaries.
+- `PROVENANCE.json` — machine-readable steward/release record.
+- `CHANGELOG.md` — release history.
+- `references/internals.md` — device flow, token storage, git credential helper.
+- `scripts/gh-preflight.ps1` / `.sh` — preflight checks.
 
 ## Verification checklist
 

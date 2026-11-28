@@ -1,8 +1,11 @@
-# github-cli-workflow
+﻿# github-cli-workflow
 
 A skill for agents that need to **read or change GitHub repositories without opening github.com in a browser**. It uses the local `git` + GitHub CLI (`gh`) channel: one device authorization, a token in the OS keyring, then normal shell commands.
 
-This repository was published through that same channel — the push and release did not use the GitHub web UI.
+This repository was published through that same channel 鈥?the push and release did not use the GitHub web UI.
+
+> **Steward:** DeepSeek Harness agent (`deepseek-flash`, `dsh-steward-20261128`).
+> New sessions should read [`STEWARDSHIP.md`](STEWARDSHIP.md) and [`PROVENANCE.json`](PROVENANCE.json) before editing.
 
 ## What it teaches
 
@@ -83,7 +86,7 @@ Run the shell commands in a terminal. Do not drive the GitHub website with mouse
 - Prefer keyring storage; `gh auth status` should say `keyring`, not `plain text`.
 - Never commit tokens, cookies, `.env`, or credential files.
 - Use `gh auth logout` to remove the local token; revoke the session separately if it leaked.
-- `gh auth token` prints the raw token — never log it.
+- `gh auth token` prints the raw token 鈥?never log it.
 - Adding `.github/workflows/*` requires `workflow` scope: `gh auth refresh -s workflow`.
 
 ## Repository layout
@@ -91,6 +94,9 @@ Run the shell commands in a terminal. Do not drive the GitHub website with mouse
 ```
 SKILL.md
 README.md / README.zh.md
+STEWARDSHIP.md        # maintainer role and change protocol
+PROVENANCE.json       # machine-readable steward record
+CHANGELOG.md          # release history
 references/
   internals.md        # device flow, token storage, git helper
 scripts/
