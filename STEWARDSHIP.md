@@ -57,6 +57,10 @@ The agent must read those files before editing, then follow the change protocol 
 8. Update `PROVENANCE.json` with the new release/head.
 9. Report the exact commit, release URL, and files changed.
 
+## External contributions
+
+The preflight worktree fix was contributed by **ChatGPT** and is recorded in the changelog. During DSH maintenance, preserve the behavior and attribution when editing or refactoring these scripts. If a later change supersedes the fix, verify that linked worktrees still pass and that a failed Git status stops preflight.
+
 ## Boundaries
 
 - The agent must not ask the human to paste a GitHub password or token into chat.

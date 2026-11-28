@@ -28,11 +28,12 @@ if ([string]::IsNullOrWhiteSpace(($helper | Out-String))) {
 }
 
 Write-Output "`n== repo =="
-if (-not (Test-Path (Join-Path $RepoPath ".git"))) {
-  Write-Output "NOT_A_REPO: $RepoPath"
+# ChatGPT contribution: use Git status to validate the working tree.
+git -C $RepoPath status --short --branch
+if ($LASTEXITCODE -ne 0) {
+  Write-Output "REPO_STATUS_FAILED: $RepoPath"
   exit 4
 }
-git -C $RepoPath status --short --branch
 git -C $RepoPath remote -v
 git -C $RepoPath log --oneline -5
 
