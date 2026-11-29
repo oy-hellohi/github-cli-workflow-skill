@@ -1,6 +1,25 @@
 ---
 name: github-cli-workflow
 description: Use when an agent must read or change GitHub repositories from a local shell without opening github.com in a browser. Covers one-time GitHub CLI device login, keyring/credential-store tokens, git credential setup, clone/commit/push, pull requests, releases, workflow scope, renamed remotes, and safe token handling. Prefer this over browser automation for GitHub edits.
+version: 0.1.0
+summary: Use local git + GitHub CLI to read or change repositories without the GitHub web UI. One-time device auth, keyring token, daily commits, PRs, releases, and safe logout.
+tags:
+  - github
+  - git
+  - cli
+  - devops
+  - automation
+keywords:
+  - github cli
+  - gh auth login
+  - git push without browser
+  - github token keyring
+  - pull request
+  - release
+use_cases:
+  - An agent needs to commit and push a repository from a terminal.
+  - An agent must open a PR or create a release without browser automation.
+  - A user wants to teach a local agent to authenticate with gh securely.
 ---
 
 # GitHub CLI Workflow
